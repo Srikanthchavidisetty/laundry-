@@ -1,6 +1,6 @@
 import {Router} from 'express';
 import {register,login,me} from '../controllers/auth.controller.js';
-import {listShops,myShop,createShop,services,addService} from '../controllers/shop.controller.js';
+import {listShops,myShop,createShop,updateShop,services,addService} from '../controllers/shop.controller.js';
 import {createBooking,myBookings,updateStatus} from '../controllers/booking.controller.js';
 import {overview,pendingShops,approveShop,users} from '../controllers/admin.controller.js';
 import {protect,allow} from '../middleware/auth.js';
@@ -10,7 +10,7 @@ const r=Router();
 r.get('/health',(req,res)=>res.json({status:'ok',service:'Smart Laundry API'}));
 r.post('/auth/register',asyncHandler(register));r.post('/auth/login',asyncHandler(login));r.get('/auth/me',protect,asyncHandler(me));
 r.get('/shops',asyncHandler(listShops));r.get('/shops/:shopId/services',asyncHandler(services));
-r.get('/owner/shop',protect,allow('owner'),asyncHandler(myShop));r.post('/owner/shop',protect,allow('owner'),asyncHandler(createShop));r.post('/owner/services',protect,allow('owner'),asyncHandler(addService));
+r.get('/owner/shop',protect,allow('owner'),asyncHandler(myShop));r.post('/owner/shop',protect,allow('owner'),asyncHandler(createShop));r.patch('/owner/shop',protect,allow('owner'),asyncHandler(updateShop));r.post('/owner/services',protect,allow('owner'),asyncHandler(addService));
 r.post('/bookings',protect,allow('customer'),asyncHandler(createBooking));r.get('/bookings',protect,asyncHandler(myBookings));r.patch('/bookings/:id/status',protect,allow('owner','admin'),asyncHandler(updateStatus));
 r.get('/admin/overview',protect,allow('admin'),asyncHandler(overview));r.get('/admin/shops/pending',protect,allow('admin'),asyncHandler(pendingShops));r.patch('/admin/shops/:id/approve',protect,allow('admin'),asyncHandler(approveShop));r.get('/admin/users',protect,allow('admin'),asyncHandler(users));
 r.get('/notifications',protect,asyncHandler(async(req,res)=>res.json({notifications:await query('SELECT * FROM notifications WHERE user_id=? ORDER BY created_at DESC LIMIT 30',[req.user.id])})));
