@@ -48,6 +48,8 @@ Open http://localhost:5173. API health: http://localhost:5000/api/health
 ## Included workflows
 - Customer/owner/staff/delivery registration and sign-in (admin is assigned manually for initial setup).
 - Approved shop discovery and service listing API.
+- Shop owners can capture or update coordinates and open their shop location in Google Maps.
+- Delivery accounts can view active bookings and open pickup, shop and customer return routes in Google Maps.
 - Owner shop application and service creation API.
 - Customer booking with a unique digital token, estimated price, pickup date/time, COD and in-app notification.
 - Customer order history; owner booking status updates.
@@ -56,5 +58,5 @@ Open http://localhost:5173. API health: http://localhost:5000/api/health
 ## Important implementation notes
 - Shops require administrator approval before they appear in public discovery or can receive bookings.
 - A shop owner must create a shop and an administrator must approve it before services can be added/used. The service-creation API is available at `POST /api/owner/services` (Bearer token; JSON fields: `name`, `description`, `price_per_kg`, `estimated_hours`).
-- Staff and delivery account types can register, but assigning staff/delivery users to a shop or booking is not implemented in this starter release. Google Maps and online payment gateways are intentionally not connected.
+- Delivery accounts can see active bookings, but bookings are not assigned to an individual driver. Google Maps routes open in Maps URLs and do not need a Maps API key. Online payment gateways are intentionally not connected.
 - Change default secrets before deployment. Use HTTPS, backups, migrations, audit logging and stronger operational controls before production use.
