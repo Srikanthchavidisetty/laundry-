@@ -40,13 +40,13 @@ npm run dev
 ```
 Open http://localhost:5173. API health: http://localhost:5000/api/health
 
-## 5. Create the administrator
-1. Register normally in the UI using the email you want for the administrator.
-2. In MySQL Workbench, run `database/seed-admin.sql` after replacing `admin@example.com` with that exact email.
+## 5. Assign administrator access
+1. Register an account with `admin@gmail.com`. It will initially have the customer role.
+2. Run `database/seed-admin.sql` against the same database configured by the backend's `DB_NAME`.
 3. Sign out and sign back in. The account will have administrator access.
 
 ## Included workflows
-- Customer/owner/staff/delivery registration and sign-in (admin is assigned manually for initial setup).
+- Customer/owner/staff/delivery registration and sign-in (admin is assigned manually after registration).
 - Approved shop discovery and service listing API.
 - Shop owners can capture or update coordinates and open their shop location in Google Maps.
 - Delivery accounts can view active bookings and open pickup, shop and customer return routes in Google Maps.
