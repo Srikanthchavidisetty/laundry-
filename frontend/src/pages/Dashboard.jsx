@@ -22,6 +22,18 @@ const money = (n) =>
     maximumFractionDigits: 0
   }).format(n || 0);
 
+function shopDestination(booking) {
+  if (booking.shop_latitude != null && booking.shop_longitude != null) {
+    return String(booking.shop_latitude) + ',' + String(booking.shop_longitude);
+  }
+  return [booking.shop_address, booking.shop_city].filter(Boolean).join(', ');
+}
+
+function mapsDirections(destination, origin) {
+  const params = new URLSearchParams({ api: '1', destination, travelmode: 'driving' });
+  if (origin) params.set('origin', origin);
+  return 'https://www.google.com/maps/dir/?' + params.toString();
+}
 const roleConfig = {
   customer: {
     title: 'Customer Dashboard',
@@ -344,7 +356,7 @@ export default function Dashboard() {
       {role === 'delivery' && (
         <section className="section-card">
           <h2>My pickup and delivery work</h2>
-          <p>Orders returned by your account's booking API.</p>
+          <p>All active bookings are shown here with Google Maps pickup and return routes.</p>
         </section>
       )}
 
@@ -365,7 +377,7 @@ export default function Dashboard() {
         </div>
 
         {bookings.length ? bookings.map(booking => (
-          <div className="booking-row" key={booking.id}>
+          <div className="booking-row" key={booking.id} style={role === 'delivery' ? { flexWrap: 'wrap' } : undefined}>
             <div className="token-box">{booking.token}</div>
 
             <div className="booking-main">
@@ -382,6 +394,23 @@ export default function Dashboard() {
             <span className={`status status-${booking.status}`}>
               {booking.status?.replaceAll('_', ' ')}
             </span>
+
+
+            {role === 'delivery' && (
+              <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginLeft: 'auto' }}>
+                <a className="text-btn" href={mapsDirections(booking.pickup_address)} target="_blank" rel="noreferrer">
+                  Directions to pickup <ArrowUpRight size={15} />
+                </a>
+                {booking.shop_address && <>
+                  <a className="text-btn" href={mapsDirections(shopDestination(booking), booking.pickup_address)} target="_blank" rel="noreferrer">
+                    Pickup to shop <ArrowUpRight size={15} />
+                  </a>
+                  <a className="text-btn" href={mapsDirections(booking.pickup_address, shopDestination(booking))} target="_blank" rel="noreferrer">
+                    Shop to customer <ArrowUpRight size={15} />
+                  </a>
+                </>}
+              </div>
+            )}
 
             {role === 'owner' && (
               <select
