@@ -2,6 +2,7 @@ import dotenv from 'dotenv';
 dotenv.config();
 import app from './app.js';
 import {pool} from './config/db.js';
+import {ensureDatabaseSchema} from './config/ensureDatabaseSchema.js';
 
 const port=process.env.PORT||5000;
 
@@ -20,8 +21,9 @@ async function ensureShopLocationColumns(){
 
 try{
   await pool.query('SELECT 1');
+  await ensureDatabaseSchema(pool);
   await ensureShopLocationColumns();
-  console.log('MySQL connected');
+  console.log('MySQL connected and application tables are ready');
   app.listen(port,()=>console.log(`API running at http://localhost:${port}/api/health`));
 }catch(error){
   console.error('Startup failed. Check MySQL and backend/.env',error.message);
